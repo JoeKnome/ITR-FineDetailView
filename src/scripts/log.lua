@@ -1,5 +1,5 @@
 --[[
-  Central ItemFineDetailView logging.
+  Central FineDetailView logging.
 
   Debug lines are gated by config.debugLogs (via Log.setEnabled). When disabled,
   Log.debug is a no-op. The only always-on prints in a shipped build are config
@@ -11,7 +11,7 @@ local Log = {}
 
 --- Console prefix for every line this mod prints.
 --- @type string
-Log.PREFIX = "[ItemFineDetailView] "
+Log.PREFIX = "[FineDetailView] "
 
 --- When false, debug logging is a no-op.
 --- @type boolean

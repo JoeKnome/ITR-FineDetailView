@@ -1,5 +1,5 @@
 [size=5][b]Overview[/b][/size]
-Item Fine Detail View puts exact numbers in the item detail view, so you can compare guns, armor and loot properly instead of eyeballing bars.
+Fine Detail View puts exact numbers in the item detail view, so you can compare guns, armor and loot properly instead of eyeballing bars.
 
 [size=5][b]Features[/b][/size]
 [list]
@@ -22,14 +22,14 @@ No game files are replaced. Safe to add to or remove from an existing save.
 
 [size=5][b]Installation[/b][/size]
 [b]Vortex:[/b] install UE4SS For ITR1, then install this mod and deploy.
-[b]Manual:[/b] copy the [b]ItemFineDetailView[/b] folder into [b]IntoTheRadius\Content\Paks\LuaMods\[/b]. If [b]LuaMods\mods.txt[/b] exists, add the line [b]ItemFineDetailView : 1[/b].
-On launch, the UE4SS console shows [b][ItemFineDetailView] Item Fine Detail View v1.0.0 loaded[/b].
+[b]Manual:[/b] copy the [b]FineDetailView[/b] folder into [b]IntoTheRadius\Content\Paks\LuaMods\[/b]. If [b]LuaMods\mods.txt[/b] exists, add the line [b]FineDetailView : 1[/b].
+On launch, the UE4SS console shows [b][FineDetailView] Fine Detail View v1.0.1 loaded[/b].
 
 [size=5][b]Uninstall[/b][/size]
-Remove the mod in Vortex, or delete the [b]ItemFineDetailView[/b] folder and its mods.txt line.
+Remove the mod in Vortex, or delete the [b]FineDetailView[/b] folder and its mods.txt line.
 
 [size=5][b]Source[/b][/size]
-[url=https://github.com/JoeKnome/ITR-ItemFineDetailView]GitHub[/url] (MIT license)
+[url=https://github.com/JoeKnome/ITR-FineDetailView]GitHub[/url] (MIT license)
 
 [size=5][b]My Other Mods[/b][/size]
 [list]

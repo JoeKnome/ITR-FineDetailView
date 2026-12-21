@@ -4,7 +4,7 @@
 
 | Path | Role | In git? | In mod zip? |
 | --- | --- | --- | --- |
-| `src/scripts/` | Mod Lua source | yes | yes, as `ItemFineDetailView/Scripts/` |
+| `src/scripts/` | Mod Lua source | yes | yes, as `FineDetailView/Scripts/` |
 | `dev/config.ini` | Dev config (`debugLogs`/`probe` on), copied by `Deploy.ps1` | yes | no (the mod writes the player's `config.ini` on first load) |
 | `src/enabled.txt` | UE4SS / Vortex Lua-mod marker | yes | yes |
 | `packaging/README.md` | Player README at zip root | yes | yes |

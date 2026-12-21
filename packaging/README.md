@@ -1,4 +1,4 @@
-# Item Fine Detail View
+# Fine Detail View
 
 Shows exact numbers in the item detail view in Into the Radius, so you can compare items properly.
 
@@ -27,15 +27,15 @@ Shows exact numbers in the item detail view in Into the Radius, so you can compa
 
 ### Manual
 
-1. Copy the `ItemFineDetailView` folder into `Steam\steamapps\common\IntoTheRadius\IntoTheRadius\Content\Paks\LuaMods\`
-2. If `LuaMods\mods.txt` exists, add the line `ItemFineDetailView : 1`.
+1. Copy the `FineDetailView` folder into `Steam\steamapps\common\IntoTheRadius\IntoTheRadius\Content\Paks\LuaMods\`
+2. If `LuaMods\mods.txt` exists, add the line `FineDetailView : 1`.
 3. Launch the game and load a save.
 
-The UE4SS console should show `[ItemFineDetailView] Item Fine Detail View vX.Y.Z loaded`.
+The UE4SS console should show `[FineDetailView] Fine Detail View vX.Y.Z loaded`.
 
 ## Uninstall
 
-Delete the `ItemFineDetailView` folder and its `mods.txt` line.
+Delete the `FineDetailView` folder and its `mods.txt` line.
 
 ## My other mods
 

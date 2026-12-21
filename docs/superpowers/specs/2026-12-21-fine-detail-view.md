@@ -1,4 +1,4 @@
-# Item Fine Detail View — spec (v1)
+# Fine Detail View — spec (v1)
 
 Agreed with Joey on 2026-12-21. Research and probe data: `docs/design.md`.
 

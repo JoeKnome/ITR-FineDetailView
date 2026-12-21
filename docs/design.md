@@ -1,4 +1,4 @@
-# Item Fine Detail View — Design
+# Fine Detail View — Design
 
 Status: **1.0.0 built and checked in game (2026-12-21)**. What shipped and why: `docs/superpowers/specs/2026-12-21-fine-detail-view.md`.
 Scope: Into the Radius 1 (2.7, UE 4.27), UE4SS 3.0.1 Lua mod, the item detail view shown beside a held item.
@@ -86,11 +86,11 @@ Items: AKM with 4 upgrades and attachments, MP412 REX at 71%, AKM Long Magazine,
 
 Opening the detail view on the upgraded AKM crashed the game. The log stops right after the `probe kind` line; the next sections (UInfosConfig, widget walk over `Slots` TArrays, `GetWeaponInfo`, `GetStat*` with a Lua table passed for each float/int/bool out param) ran as separate game-thread tasks and none of their lines reached UE4SS.log, so the culprit isn't certain. Prime suspect: `GetStat*` with tables for primitive out params. Second: iterating `Slots` on panels.
 
-Changes for run 3 (v0.1.3): no `GetStat*` calls (bar fills are read from the `PB_Stat_*` widgets' `Percent` instead), no TArray walks (widgets read by their property names from the dumps), sections run in order with a `probe step <name>` marker, and every line also goes to `LuaMods\ItemFineDetailView\probe.log`, flushed per line, so a crash still shows the last step.
+Changes for run 3 (v0.1.3): no `GetStat*` calls (bar fills are read from the `PB_Stat_*` widgets' `Percent` instead), no TArray walks (widgets read by their property names from the dumps), sections run in order with a `probe step <name>` marker, and every line also goes to `LuaMods\FineDetailView\probe.log`, flushed per line, so a crash still shows the last step.
 
 ### Run 3 (v0.1.3, 2026-12-21): no crash, no errors
 
-Vest, MP412 REX, upgraded AKM. Full output in `LuaMods\ItemFineDetailView\probe.log` on Joey's PC. So run 2's crash came from `GetStat*` (tables for primitive out params) or the `Slots` walk; both are banned in this mod.
+Vest, MP412 REX, upgraded AKM. Full output in `LuaMods\FineDetailView\probe.log` on Joey's PC. So run 2's crash came from `GetStat*` (tables for primitive out params) or the `Slots` walk; both are banned in this mod.
 
 **Raw stats vs bars.** White bar = base raw / `UInfosConfig` max, confirmed for three stats:
 

@@ -1,5 +1,5 @@
 --[[
-  Item Fine Detail View — Into the Radius 1 (UE4SS Lua)
+  Fine Detail View — Into the Radius 1 (UE4SS Lua)
 
   Entry point only: load config, install hooks, print the load line.
   Design: docs/design.md
@@ -26,4 +26,4 @@ if config.probe then
 end
 
 -- Always-on load confirmation (with config warnings, the only unconditional prints).
-Log.always("Item Fine Detail View v%s loaded", VERSION)
+Log.always("Fine Detail View v%s loaded", VERSION)

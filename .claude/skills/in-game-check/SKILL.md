@@ -10,7 +10,7 @@ Only the user can play (VR), so this is a hand-off loop.
 1. Make sure the change is deployed (use the `deploy` skill).
 2. Find the log: resolve LuaMods from `local.paths.psd1`, then the log is `<LuaMods>\..\UE4SS.log`. Note its current size or last line so you can read only new output afterwards.
 3. Ask the user for **one concrete action** and what to report. Be specific about what to do in game. Example: "Load a save, open the detail view on an upgraded rifle, then on a helmet, then on a can of food, and tell me when you're done." Ask for a screenshot or photo of the detail view whenever the change affects layout, since overlap can't be read from the log.
-4. Read the new part of the log and filter to `[ItemFineDetailView]` lines (also show any Lua errors near them).
+4. Read the new part of the log and filter to `[FineDetailView]` lines (also show any Lua errors near them).
 5. Report what the log shows against what was expected, and say plainly whether the check passed. If it didn't, propose the next experiment rather than guessing a fix.
 
 ## Layout checks

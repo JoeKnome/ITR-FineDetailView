@@ -1,5 +1,5 @@
 --[[
-  Resolve the deployed mod root (<LuaMods>/ItemFineDetailView) for config.ini.
+  Resolve the deployed mod root (<LuaMods>/FineDetailView) for config.ini.
 
   First choice: the directory of this script file (debug.getinfo), which does not
   depend on the process working directory. Fallback: the relative candidates
@@ -10,7 +10,7 @@ local Paths = {}
 
 --- Deployed mod folder name under LuaMods (must match package and mods.txt).
 --- @type string
-Paths.MOD_FOLDER = "ItemFineDetailView"
+Paths.MOD_FOLDER = "FineDetailView"
 
 --- Cached mod root once discovered.
 --- @type string|nil

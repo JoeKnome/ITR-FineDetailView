@@ -32,7 +32,7 @@ local KNOWN_KEYS = {
 --- Text of the config.ini written on first load. Player settings only.
 --- @type string
 ConfigStore.DEFAULT_TEXT = table.concat({
-    "; Item Fine Detail View settings",
+    "; Fine Detail View settings",
     "; Change a value, save, then restart the game (or UE4SS mods).",
     ";",
     "; There are no player settings yet.",

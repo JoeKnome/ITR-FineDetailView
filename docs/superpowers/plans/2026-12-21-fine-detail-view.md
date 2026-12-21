@@ -1,4 +1,4 @@
-# Item Fine Detail View — implementation plan (v1)
+# Fine Detail View — implementation plan (v1)
 
 Spec: `docs/superpowers/specs/2026-12-21-fine-detail-view.md`. Branch: `feature/fine-detail-view` (holds the probe work too; squash to one commit before main).
 

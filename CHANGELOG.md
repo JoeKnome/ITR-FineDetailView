@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes to Item Fine Detail View. Versions follow semver and match `src/scripts/version.lua`. Each version's list is also its Nexus Mods changelog, so write entries for players.
+All notable changes to Fine Detail View. Versions follow semver and match `src/scripts/version.lua`. Each version's list is also its Nexus Mods changelog, so write entries for players.
 
 ## [Unreleased]
+
+## [1.0.1] - 2026-12-21
+
+- The mod is now called Fine Detail View, and its folder is FineDetailView.
 
 ## [1.0.0] - 2026-12-21
 
