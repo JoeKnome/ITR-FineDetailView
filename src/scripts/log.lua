@@ -17,6 +17,27 @@ Log.PREFIX = "[ItemFineDetailView] "
 --- @type boolean
 local enabled = false
 
+--- Optional file that also receives every line, flushed immediately (dev probe).
+--- @type file*|nil
+local sink = nil
+
+--- Also write every line to a file, truncating it first, and flush after
+--- each line so the record survives a game crash. Dev use only.
+--- @param path string file to (re)create
+--- @return boolean opened
+function Log.setFile(path)
+    if sink then
+        pcall(function() sink:close() end)
+        sink = nil
+    end
+    local f = io.open(path, "w")
+    if not f then
+        return false
+    end
+    sink = f
+    return true
+end
+
 --- Enable or disable debug logging for this session.
 --- Call once after ConfigStore.load() with config.debugLogs.
 --- @param on boolean|nil truthy enables logging
@@ -36,6 +57,12 @@ function Log.always(fmt, ...)
         msg = "log format error: " .. tostring(msg)
     end
     print(Log.PREFIX .. msg .. "\n")
+    if sink then
+        pcall(function()
+            sink:write(os.date("%H:%M:%S "), msg, "\n")
+            sink:flush()
+        end)
+    end
 end
 
 --- Print a debug line when logging is enabled. No-op (no formatting) when disabled.

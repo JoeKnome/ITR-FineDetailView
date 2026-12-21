@@ -3,3 +3,9 @@
 All notable changes to Item Fine Detail View. Versions follow semver and match `src/scripts/version.lua`. Each version's list is also its Nexus Mods changelog, so write entries for players.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-21
+
+- Gun stats show their real numbers next to each bar. Upgraded stats show the base value and the new one, like "600 → 800", with the new value in green when it's better and red when it's worse.
+- The condition shows as a percent, next to the bar on guns and in the Condition title on other items. It updates as the item wears or gets repaired.
+- New: Value Base (what the item sells for in new condition), Value Current (what a trader pays for it now) and Value/kg.

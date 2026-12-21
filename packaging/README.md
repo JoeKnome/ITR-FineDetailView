@@ -2,6 +2,15 @@
 
 Shows exact numbers in the item detail view in Into the Radius, so you can compare items properly.
 
+## What you get
+
+- Gun stats (damage, accuracy, recoil, fire rate, reliability) show their real values next to each bar.
+- Upgraded stats show the base value and the new one, like 600 → 800. The new value is green when it's better and red when it's worse.
+- Condition as a percent: next to the bar on guns, and in the Condition title on everything else.
+- Value Base: what the item sells for in new condition.
+- Value Current: what a trader pays for it right now.
+- Value/kg: current value per kilogram.
+
 ## Requirements
 
 - Into the Radius, game version 2.7

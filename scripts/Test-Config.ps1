@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Unit tests for the pure Lua modules (ini.lua, config_store.lua), no game needed.
+  Unit tests for the pure Lua modules (format.lua, ini.lua, config_store.lua), no game needed.
 
 .DESCRIPTION
   Needs a `lua` (5.3/5.4) executable on PATH. Without one it prints SKIP and
@@ -36,6 +36,73 @@ package.preload["paths"] = function()
   return { configFile = function() return [[$cfgPath]] end }
 end
 
+
+-- format
+local F = require("format")
+local A = F.ARROW
+local function is(got, want, msg) assert(got == want, msg .. ": got " .. tostring(got) .. " want " .. tostring(want)) end
+is(F.number(42.2, 1), "42.2", "one decimal kept")
+is(F.number(100, 1), "100", "trailing zero dropped")
+is(F.number(42.25, 1), "42.3", "rounds half up")
+is(F.number(0.04, 1), "0", "rounds down to zero")
+is(F.number(1625 * 0.71, 0), "1154", "whole number")
+is(F.durability(42.2, 100), "42.2%", "percent when max is 100")
+is(F.durability(100, 100), "100%", "full")
+is(F.durability(82.91, 100), "82.9%", "one decimal")
+is(F.durability(42.2, 150), "42.2 / 150", "fraction when max is not 100")
+is(F.statValue("damage", 52), "52", "damage whole")
+is(F.statValue("firerate", 800), "800", "fire rate whole")
+is(F.statValue("reliability", 0.85), "85%", "reliability percent")
+is(F.statValue("reliability", 0.875), "87.5%", "reliability one decimal")
+is(F.statValue("recoil", 20), "20", "recoil whole")
+is(F.statValue("recoil", 17.25), "17.3", "recoil one decimal")
+local t, b = F.stat("damage", 52, 52)
+is(t, "52", "no change: value alone"); is(b, nil, "no change: normal color")
+t, b = F.stat("firerate", 600, 800)
+is(t, "600 " .. A .. " 800", "upgrade arrow"); is(b, true, "higher fire rate is better")
+t, b = F.stat("recoil", 20, 16)
+is(t, "20 " .. A .. " 16", "recoil arrow"); is(b, true, "lower recoil is better")
+t, b = F.stat("recoil", 16, 20)
+is(b, false, "higher recoil is worse")
+t, b = F.stat("accuracy", 65, 60)
+is(b, false, "lower accuracy is worse")
+t, b = F.stat("damage", nil, 52)
+is(t, "52", "unknown base: value alone"); is(b, nil, "unknown base: normal color")
+t, b = F.stat("reliability", 0.8501, 0.85)
+is(t, "85%", "same after rounding: value alone"); is(b, nil, "same after rounding: normal color")
+local bp, vp, bb = F.statParts("firerate", 600, 800)
+is(bp, "600 " .. A, "parts: base and arrow"); is(vp, "800", "parts: value"); is(bb, true, "parts: better")
+bp, vp, bb = F.statParts("damage", 52, 52)
+is(bp, nil, "parts: no change has no base part"); is(vp, "52", "parts: value alone"); is(bb, nil, "parts: normal color")
+bp, vp = F.statParts("damage", nil, 52)
+is(bp, nil, "parts: unknown base")
+is(F.recoil(-15, -20), 20, "recoil max abs")
+is(F.recoil(-75, -65), 75, "recoil order does not matter")
+is(F.money(1665.4), "1665", "money")
+is(F.valuePerKg(1665, 5.459), 1665 / 5.459, "value per kg")
+is(F.valuePerKg(10, 0), nil, "zero weight")
+is(F.valuePerKg(10, nil), nil, "no weight")
+local lines = F.valueLines(400, 168, 2)
+is(#lines, 3, "three lines")
+is(lines[1], "Value Base: 400", "base line")
+is(lines[2], "Value Current: 168", "current line")
+is(lines[3], "Value/kg: 84", "per kg line")
+lines = F.valueLines(nil, 19, 0)
+is(#lines, 1, "unknown base and no weight: current only")
+lines = F.fitPriceLines(400, 168, 2)
+is(#lines, 2, "prices: two rows")
+is(lines[1], "Value Base: 400", "prices: base row")
+is(lines[2], "Value Current: 168", "prices: current row")
+lines = F.fitPriceLines(400, 168, 1)
+is(#lines, 1, "prices: one row")
+is(lines[1], "Value Base: 400  Value Current: 168", "prices: share a row")
+is(#F.fitPriceLines(400, 168, 0), 0, "prices: no room")
+lines = F.fitPriceLines(nil, 19, 1)
+is(lines[1], "Value Current: 19", "prices: unknown base")
+is(F.weightWithValue("Weight: 2.000 kg.", 168, 2), "Weight: 2.000 kg.  Value/kg: 84", "weight line")
+is(F.weightWithValue("Weight: 2.000 kg.  Value/kg: 84", 160, 2), "Weight: 2.000 kg.  Value/kg: 80", "weight line repeat")
+is(F.weightWithValue("Weight: 0 kg.", 10, 0), "Weight: 0 kg.", "weight line, no weight")
+is(F.condition(42.2, 100), "Condition 42.2%", "condition title")
 
 -- ini
 local Ini = require("ini")
@@ -111,7 +178,7 @@ cfg = loadText("debugLogs true\n")
 assert(cfg.debugLogs == false and warned(cfg, "line 1"), "malformed line warns with its line number")
 
 os.remove([[$cfgPath]])
-print("PASS: ini + config_store")
+print("PASS: format + ini + config_store")
 "@ | Set-Content -Path $testFile -Encoding ASCII
 
 & $lua.Source $testFile

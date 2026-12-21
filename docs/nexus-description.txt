@@ -1,0 +1,38 @@
+[size=5][b]Overview[/b][/size]
+Item Fine Detail View puts exact numbers in the item detail view, so you can compare guns, armor and loot properly instead of eyeballing bars.
+
+[size=5][b]Features[/b][/size]
+[list]
+[*][b]Gun stats as numbers[/b]: damage, accuracy, recoil, fire rate and reliability show their real values next to each bar. Two guns with bars that look the same can now be told apart.
+[*][b]Upgrades show their real effect[/b]: an upgraded stat shows the base value and the new one, like [b]600 → 800[/b]. The new value is green when it's better and red when it's worse.
+[*][b]Condition as a percent[/b]: next to the bar on guns, and in the Condition title on everything else. It updates as the item wears or gets repaired.
+[*][b]Value Base[/b]: what the item sells for in new condition.
+[*][b]Value Current[/b]: what a trader pays for it right now, with condition, attachments and loaded ammo counted.
+[*][b]Value/kg[/b]: current value per kilogram, to help you decide what's worth carrying.
+[/list]
+
+[size=5][b]Compatibility[/b][/size]
+No game files are replaced. Safe to add to or remove from an existing save.
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*]Into the Radius, game version 2.7
+[*][url=https://www.nexusmods.com/intotheradiusvr/mods/359]UE4SS For ITR1[/url]
+[/list]
+
+[size=5][b]Installation[/b][/size]
+[b]Vortex:[/b] install UE4SS For ITR1, then install this mod and deploy.
+[b]Manual:[/b] copy the [b]ItemFineDetailView[/b] folder into [b]IntoTheRadius\Content\Paks\LuaMods\[/b]. If [b]LuaMods\mods.txt[/b] exists, add the line [b]ItemFineDetailView : 1[/b].
+On launch, the UE4SS console shows [b][ItemFineDetailView] Item Fine Detail View v1.0.0 loaded[/b].
+
+[size=5][b]Uninstall[/b][/size]
+Remove the mod in Vortex, or delete the [b]ItemFineDetailView[/b] folder and its mods.txt line.
+
+[size=5][b]Source[/b][/size]
+[url=https://github.com/JoeKnome/ITR-ItemFineDetailView]GitHub[/url] (MIT license)
+
+[size=5][b]My Other Mods[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/intotheradiusvr/mods/614]LootMap[/url]
+[*][url=https://www.nexusmods.com/intotheradiusvr/mods/615]Longer Oil Spray[/url]
+[/list]

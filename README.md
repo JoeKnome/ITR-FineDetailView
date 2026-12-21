@@ -4,7 +4,7 @@ A UE4SS Lua mod for **Into the Radius 1** that adds exact numbers to the item de
 
 In-game mod folder name: **`ItemFineDetailView`**.
 
-Status: in development, not released yet. Design and research: [`docs/design.md`](docs/design.md).
+Nexus: [Item Fine Detail View](https://www.nexusmods.com/intotheradiusvr/mods/616). Design and research: [`docs/design.md`](docs/design.md).
 
 ## Quick start (developers)
 
