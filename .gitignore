@@ -1,0 +1,25 @@
+# Shared UE4SS dumps and API stubs (junctions to ..\_shared) — IntelliSense only
+/types
+/ue4ss-shared
+
+# Machine-local game paths for deploy
+/local.paths.psd1
+
+# Release zips
+/dist/
+
+# Git worktrees
+.worktrees/
+
+# Claude Code personal / local state (project .claude/ settings, rules and skills ARE committed)
+/CLAUDE.local.md
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# Superpowers working files (specs and plans in docs/superpowers ARE committed)
+/.superpowers/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.code-workspace
