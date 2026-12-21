@@ -4,7 +4,7 @@ UE4SS Lua mod for **Into the Radius 1 (v2.7)** that adds numbers to the item det
 
 ## Naming
 
-- Identifier form `FineDetailView`: LuaMods folder, `mods.txt` key, zip name, log tag `[FineDetailView]`, GitHub repo `ITR-FineDetailView` (not created yet), Lua/PowerShell identifiers.
+- Identifier form `FineDetailView`: LuaMods folder, `mods.txt` key, zip name, log tag `[FineDetailView]`, GitHub repo `JoeKnome/ITR-FineDetailView`, Nexus https://www.nexusmods.com/intotheradiusvr/mods/616, Lua/PowerShell identifiers.
 - Human-readable form **Fine Detail View** (with spaces) everywhere a person reads the name: README titles, Nexus title and description, release names, changelog prose, in-game load message text.
 
 ## Commands (PowerShell, from repo root)
