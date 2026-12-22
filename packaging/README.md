@@ -41,3 +41,4 @@ Delete the `FineDetailView` folder and its `mods.txt` line.
 
 - [LootMap](https://www.nexusmods.com/intotheradiusvr/mods/614)
 - [Longer Oil Spray](https://www.nexusmods.com/intotheradiusvr/mods/615)
+- [Smooth Grab Interactions](https://www.nexusmods.com/intotheradiusvr/mods/617)
