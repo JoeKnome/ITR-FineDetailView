@@ -17,7 +17,7 @@ UE4SS Lua mod for **Into the Radius 1 (v2.7)** that adds numbers to the item det
 ## Layout
 
 - `src/scripts/*.lua` — shipped as `FineDetailView/Scripts/`. Entry point `main.lua`. Keep UE4SS-free logic (number formatting, stat math) in pure modules so it can be tested outside the game.
-- Player config is `config.ini`, written by the mod on first load (`config_store.lua`, default text in `ConfigStore.DEFAULT_TEXT`) and never shipped, so updates can't overwrite it. `dev/config.ini` (dev flags on) is what `Deploy.ps1` copies; `Deploy.ps1 -FreshConfig` tests the first-run path.
+- Player config is `config.ini`, written by the mod on first load (`config_store.lua`, default text in `ConfigStore.DEFAULT_TEXT`) and never shipped, so updates can't overwrite it. Players never have to add lines by hand: a player setting missing from an existing file is appended at its default on load, so a new one needs an entry in `ConfigStore.PLAYER_SETTINGS` (plus its parsing); there are none yet. `dev/config.ini` (dev flags on) is what `Deploy.ps1` copies; `Deploy.ps1 -FreshConfig` tests the first-run path.
 - `types/` — UE4SS Lua type dumps of the game (junction to `..\_shared\types`, gitignored). Search here before guessing any class, field or function: `Grep` for `---@class UWBP_ItemInfo_Weapon_C`, `function UInventoryItem:` and so on. `IntoTheRadius.lua` holds the native classes, `UMG.lua` the widget classes.
 - `ue4ss-shared/` — UE4SS API stubs for IntelliSense only.
 
