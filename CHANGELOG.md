@@ -4,6 +4,8 @@ All notable changes to Fine Detail View. Versions follow semver and match `src/s
 
 ## [Unreleased]
 
+- Settings added in future versions will be put into your existing config.ini automatically. Your own values stay as they are.
+
 ## [1.0.1] - 2026-12-21
 
 - The mod is now called Fine Detail View, and its folder is FineDetailView.

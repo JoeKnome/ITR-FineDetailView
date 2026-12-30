@@ -177,6 +177,51 @@ assert(cfg.debugLogs == false and warned(cfg, "maybe"), "bad boolean -> off + wa
 cfg = loadText("debugLogs true\n")
 assert(cfg.debugLogs == false and warned(cfg, "line 1"), "malformed line warns with its line number")
 
+-- A player setting that an existing file lacks is added; the rest stays as it was.
+local function onDisk()
+  local h = assert(io.open([[$cfgPath]], "rb"))
+  local t = h:read("a")
+  h:close()
+  return t
+end
+-- There are no player settings yet, so nothing is added; then with a made-up one.
+cfg = loadText("; mine\n")
+assert(#(cfg.added or {}) == 0 and onDisk() == "; mine\n", "no player settings: file left alone")
+assert(C.PLAYER_SETTINGS, "PLAYER_SETTINGS lists the player settings")
+table.insert(C.PLAYER_SETTINGS, { key = "sample", lines = { "; sample: a test setting.", "sample = 1" } })
+local OLD = C.DEFAULT_TEXT .. "debugLogs = true\r\n"
+cfg = loadText(OLD)
+assert(table.concat(cfg.added, ",") == "sample", "missing setting is added")
+assert(#cfg.warnings == 0 and cfg.debugLogs, "adding is not a warning, other values kept")
+local upgraded = onDisk()
+assert(upgraded == OLD .. "\r\n; sample: a test setting.\r\nsample = 1\r\n", "added with its comment, existing text untouched")
+cfg = C.load()
+assert(#cfg.added == 0 and #cfg.warnings == 0 and onDisk() == upgraded, "second load changes nothing, setting is known")
+
+cfg = loadText("")
+assert(#cfg.added == 1 and #C.load().warnings == 0, "empty file gets the setting and reads back clean")
+cfg = loadText("; sample = 5\n")
+assert(#cfg.added == 1, "a commented-out setting is missing")
+cfg = loadText("sample 5\n")
+assert(#cfg.added == 0 and onDisk() == "sample 5\n", "a setting on an unreadable line is not added")
+cfg = loadText("SAMPLE = 5")
+assert(#cfg.added == 0 and onDisk() == "SAMPLE = 5", "any letter case counts as present")
+loadText("; mine\ndebugLogs = true")
+assert(onDisk():find("; mine\ndebugLogs = true\n\n; sample", 1, true) == 1, "no newline at the end, LF file")
+local utf16 = "\255\254g\0r\0i\0p\0"
+loadText(utf16)
+assert(onDisk() == utf16, "UTF-16 file left alone")
+-- Read-only file: defaults, no error, no warning.
+local realOpen = io.open
+io.open = function(path, mode)
+  if mode == "ab" then return nil, "Permission denied" end
+  return realOpen(path, mode)
+end
+cfg = loadText("debugLogs = true\n")
+io.open = realOpen
+assert(cfg.debugLogs and #cfg.added == 0 and #cfg.warnings == 0, "read-only file")
+table.remove(C.PLAYER_SETTINGS)
+
 os.remove([[$cfgPath]])
 print("PASS: format + ini + config_store")
 "@ | Set-Content -Path $testFile -Encoding ASCII
